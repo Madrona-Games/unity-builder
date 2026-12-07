@@ -155,8 +155,10 @@ inputs:
     description: 'Container registry and repository to pull image from. Only applicable if customImage is not set.'
   containerRegistryImageVersion:
     required: false
-    default: '3'
-    description: 'Container registry image version. Only applicable if customImage is not set.'
+    default: '4'
+    description:
+      'Container registry image version. Only applicable if customImage is not set. Version 4 images are based on
+      Ubuntu 24.04 and are not published for Unity 2021 and older; use 3 for those editors.'
   buildOnHost:
     required: false
     default: 'false'

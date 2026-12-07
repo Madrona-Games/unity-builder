@@ -288,7 +288,7 @@ class Input {
   }
 
   static get containerRegistryImageVersion(): string {
-    return Input.getInput('containerRegistryImageVersion') ?? '3';
+    return Input.getInput('containerRegistryImageVersion') ?? '4';
   }
 
   static get skipActivation(): string {

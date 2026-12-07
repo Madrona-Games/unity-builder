@@ -1466,7 +1466,7 @@ class Input {
         return Input.getInput('containerRegistryRepository') ?? 'unityci/editor';
     }
     static get containerRegistryImageVersion() {
-        return Input.getInput('containerRegistryImageVersion') ?? '3';
+        return Input.getInput('containerRegistryImageVersion') ?? '4';
     }
     static get skipActivation() {
         return Input.getInput('skipActivation')?.toLowerCase() ?? 'false';
