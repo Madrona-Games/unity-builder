@@ -7,7 +7,8 @@ class ValidateWindows {
 
     const { unityLicensingServer, skipActivation } = buildParameters;
     const hasLicensingCredentials = process.env.UNITY_EMAIL && process.env.UNITY_PASSWORD;
-    const hasValidLicensingStrategy = hasLicensingCredentials || unityLicensingServer || skipActivation === 'true';
+    const hasValidLicensingStrategy =
+      hasLicensingCredentials || unityLicensingServer || skipActivation === 'true';
 
     if (!hasValidLicensingStrategy) {
       throw new Error(`Unity email and password or alternatively a Unity licensing server url must be set for 
@@ -42,7 +43,9 @@ class ValidateWindows {
 
   private static checkForVisualStudio() {
     // Note: When upgrading to Server 2022, we will need to move to just "program files" since VS will be 64-bit
-    const visualStudioInstallPathExists = fs.existsSync('C:/Program Files (x86)/Microsoft Visual Studio');
+    const visualStudioInstallPathExists = fs.existsSync(
+      'C:/Program Files (x86)/Microsoft Visual Studio',
+    );
     const visualStudioDataPathExists = fs.existsSync('C:/ProgramData/Microsoft/VisualStudio');
 
     if (!visualStudioInstallPathExists || !visualStudioDataPathExists) {

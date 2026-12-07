@@ -40,7 +40,8 @@ class SetupMac {
       }
     }
 
-    const commandSuffix = buildParameters.unityHubVersionOnMac !== '' ? `@${buildParameters.unityHubVersionOnMac}` : '';
+    const commandSuffix =
+      buildParameters.unityHubVersionOnMac !== '' ? `@${buildParameters.unityHubVersionOnMac}` : '';
     const command = `brew install unity-hub${commandSuffix}`;
 
     // Ignoring return code because the log seems to overflow the internal buffer which triggers
@@ -50,7 +51,9 @@ class SetupMac {
       ignoreReturnCode: true,
     });
     if (errorCode) {
-      throw new Error(`There was an error installing the Unity Editor. See logs above for details.`);
+      throw new Error(
+        `There was an error installing the Unity Editor. See logs above for details.`,
+      );
     }
 
     if (buildParameters.cacheUnityInstallationOnMac) {
@@ -133,7 +136,9 @@ class SetupMac {
     }
 
     const unityChangeset = await getUnityChangeset(buildParameters.editorVersion);
-    const moduleArguments = SetupMac.getModuleParametersForTargetPlatform(buildParameters.targetPlatform);
+    const moduleArguments = SetupMac.getModuleParametersForTargetPlatform(
+      buildParameters.targetPlatform,
+    );
     const architectureArguments = SetupMac.getArchitectureParameters();
 
     const execArguments: string[] = [
@@ -154,7 +159,9 @@ class SetupMac {
       ignoreReturnCode: true,
     });
     if (errorCode) {
-      throw new Error(`There was an error installing the Unity Editor. See logs above for details.`);
+      throw new Error(
+        `There was an error installing the Unity Editor. See logs above for details.`,
+      );
     }
 
     if (buildParameters.cacheUnityInstallationOnMac) {
